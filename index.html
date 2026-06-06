@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaSers - Couverture</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <div class="splash-container">
+        
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('fr', this)">🇫🇷 FR</button>
+            <button class="lang-btn" onclick="changeLanguage('it', this)">🇮🇹 IT</button>
+            <button class="lang-btn" onclick="changeLanguage('en', this)">🇬🇧 EN</button>
+            <button class="lang-btn" onclick="changeLanguage('de', this)">🇩🇪 DE</button>
+        </div>
+        
+        <h1 class="app-name"><span class="brand-nova">NOVA</span><span class="brand-sers">SERS</span></h1>
+        
+        <p class="intro-text" id="txt-intro">Un espace bienveillant conçu pour s'exprimer, s'entraider et briser les frontières.</p>
+
+        <div class="features-container">
+            
+            <div class="feature-card">
+                <div class="card-icon">✨</div>
+                <div class="card-content">
+                    <h3 id="title-f1">S'exprimer librement</h3>
+                    <p id="desc-f1">Partage tes blocages en code ou design sans peur du jugement.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">💬</div>
+                <div class="card-content">
+                    <h3 id="title-f2">Messagerie Instantanée</h3>
+                    <p id="desc-f2">Discute en direct, crée des canaux de groupe et partage tes fichiers en un clic.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">🤝</div>
+                <div class="card-content">
+                    <h3 id="title-f3">S'entraider</h3>
+                    <p id="desc-f3">Connecte-toi avec des apprenants d'ici et d'ailleurs pour grandir ensemble.</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">🤖</div>
+                <div class="card-content">
+                    <h3 id="title-f4">Assistant IA</h3>
+                    <p id="desc-f4">Un compagnon disponible 24h/24 pour te guider et te débloquer pas à pas.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="creator-section">
+            <div class="photo-container">
+                <img src="ma-photo.jpg" alt="Habe Tchokote Oricha Riostelle" class="profile-photo">
+            </div>
+            <h2 class="creator-name">HABE TCHOKOTE ORICHA RIOSTELLE</h2>
+            <h3 class="creator-title" id="txt-title">Génie Informatique & UI/UX Design</h3>
+            
+            <p class="creator-bio" id="txt-bio">
+                "En tant qu'étudiante, je sais à quel point l'apprentissage de l'informatique et du design peut être difficile en solo. J'ai créé <span class="bio-nova">Nova</span><span class="bio-sers">Sers</span> pour que tout ce monde d'étudiants et de passionnés qui m'entoure ait un espace unique pour s'entraider, progresser ensemble et ne plus jamais rester bloqué."
+            </p>
+        </div>
+
+        <button class="enter-btn" id="btn-enter" onclick="nextPage()">Entrer dans NovaSers →</button>
+    </div>
+
+    <script>
+        const translations = {
+            fr: {
+                intro: "Un espace bienveillant conçu pour s'exprimer, s'entraider et briser les frontières.",
+                titleF1: "S'exprimer librement",
+                descF1: "Partage tes blocages en code ou design sans peur du jugement.",
+                titleF2: "Messagerie Instantanée",
+                descF2: "Discute en direct, crée des canaux de groupe et partage tes fichiers en un clic.",
+                titleF3: "S'entraider",
+                descF3: "Connecte-toi avec des apprenants d'ici et d'ailleurs pour grandir ensemble.",
+                titleF4: "Assistant IA",
+                descF4: "Un compagnon disponible 24h/24 pour te guider et te débloquer pas à pas.",
+                title: "Génie Informatique & UI/UX Design",
+                bio: "\"En tant qu'étudiante, je sais à quel point l'apprentissage de l'informatique et du design peut être difficile en solo. J'ai créé <span class='bio-nova'>Nova</span><span class='bio-sers'>Sers</span> pour que tout ce monde d'étudiants et de passionnés qui m'entoure ait un espace unique pour s'entraider, progresser ensemble et ne plus jamais rester bloqué.\"",
+                enter: "Entrer dans NovaSers →"
+            },
+            it: {
+                intro: "Uno spazio accogliente progettato per esprimersi, aiutarsi a vicenda e abbattere le frontiere.",
+                titleF1: "Esprimersi liberamente",
+                descF1: "Condividi i tuoi blocchi nel codice o nel design senza paura di essere giudicato.",
+                titleF2: "Messaggistica Istantanea",
+                descF2: "Chatta dal vivo, crea canali di gruppo e condividi i tuoi file in un clic.",
+                titleF3: "Aiutarsi a vicenda",
+                descF3: "Connettiti con studenti di qui e altrove per crescere insieme.",
+                titleF4: "Assistente IA",
+                descF4: "Un compagno disponibile 24 ore su 24 per guidarti e sbloccarti passo dopo passo.",
+                title: "Ingegneria Informatica & UI/UX Design",
+                bio: "\"Come studentessa, so quanto possa essere difficile studiare informatica e design da soli. Ho creato <span class='bio-nova'>Nova</span><span class='bio-sers'>Sers</span> affinché tutto questo mondo di studenti e appassionati intorno a me abbia uno spazio unico per aiutarsi a vicenda, crescere insieme e non rimanere mai più bloccati.\"",
+                enter: "Entra in NovaSers →"
+            },
+            en: {
+                intro: "A welcoming space designed to express yourself, help each other, and break down boundaries.",
+                titleF1: "Express yourself freely",
+                descF1: "Share your code or design blocks without fear of judgment.",
+                titleF2: "Instant Messaging",
+                descF2: "Chat live, create group channels, and share your files in one click.",
+                titleF3: "Help each other",
+                descF3: "Connect with learners from here and elsewhere to grow together.",
+                titleF4: "AI Assistant",
+                descF4: "A companion available 24/7 to guide you and unblock you step by step.",
+                title: "Computer Engineering & UI/UX Design",
+                bio: "\"As a student, I know how challenging learning computer science and design can be on your own. I created <span class='bio-nova'>Nova</span><span class='bio-sers'>Sers</span> so that this whole world of students and enthusiasts around me has a unique space to help each other, progress together, and never stay stuck.\"",
+                enter: "Enter NovaSers →"
+            },
+            de: {
+                intro: "Ein einladender Raum, um sich auszudrücken, einander zu helfen und Grenzen zu überwinden.",
+                titleF1: "Sich frei ausdrücken",
+                descF1: "Teile deine Probleme im Code oder Design ohne Angst vor Verurteilung.",
+                titleF2: "Instant Messaging",
+                descF2: "Chatte live, erstelle Gruppenkanäle und teile deine Dateien mit einem Klick.",
+                titleF3: "Einander helfen",
+                descF3: "Vernetze dich mit Lernenden von hier und anderswo, um gemeinsam zu wachsen.",
+                titleF4: "KI-Assistent",
+                descF4: "Ein Begleiter, der rund um die Uhr verfügbar ist, um dich Schritt für Schritt zu führen.",
+                title: "Informatik & UI/UX Design",
+                bio: "\"Als Studentin weiß ich, wie schwierig es sein kann, Informatik und Design im Alleingang zu lernen. Ich habe <span class='bio-nova'>Nova</span><span class='bio-sers'>Sers</span> entwickelt, damit all diese Studenten und Technikbegeisterten um mich herum einen einzigartigen Raum haben, um sich gegenseitig zu helfen, gemeinsam voranzukommen und nie wieder festzustecken.\"",
+                enter: "NovaSers betreten →"
+            }
+        };
+
+        function changeLanguage(lang, button) {
+            // On mémorise la langue choisie localement dans le navigateur
+            localStorage.setItem('selectedLanguage', lang);
+
+            // Mise à jour des textes
+            document.getElementById('txt-intro').innerText = translations[lang].intro;
+            document.getElementById('title-f1').innerText = translations[lang].titleF1;
+            document.getElementById('desc-f1').innerText = translations[lang].descF1;
+            document.getElementById('title-f2').innerText = translations[lang].titleF2;
+            document.getElementById('desc-f2').innerText = translations[lang].descF2;
+            document.getElementById('title-f3').innerText = translations[lang].titleF3;
+            document.getElementById('desc-f3').innerText = translations[lang].descF3;
+            document.getElementById('title-f4').innerText = translations[lang].titleF4;
+            document.getElementById('desc-f4').innerText = translations[lang].descF4;
+            document.getElementById('txt-title').innerText = translations[lang].title;
+            document.getElementById('txt-bio').innerHTML = translations[lang].bio;
+            document.getElementById('btn-enter').innerText = translations[lang].enter;
+
+            // Mise à jour visuelle des boutons d'activation de la langue
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(button) {
+                button.classList.add('active');
+            } else {
+                const targetBtn = Array.from(buttons).find(btn => btn.innerText.includes(lang.toUpperCase()));
+                if(targetBtn) targetBtn.classList.add('active');
+            }
+        }
+
+        // Exécution automatique au chargement
+        window.onload = function() {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'fr';
+            changeLanguage(savedLang, null);
+        };
+
+        function nextPage() {
+            window.location.href = "inscription.html";
+        }
+    </script>
+</body>
+</html>

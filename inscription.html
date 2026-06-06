@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaSers - Connexion / Inscription</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <div class="splash-container">
+        
+        <!-- Titre de l'application avec effet de brillance préservé -->
+        <h1 class="app-name"><span class="brand-nova">NOVA</span><span class="brand-sers">SERS</span></h1>
+        
+        <!-- Onglets pour basculer de manière fluide -->
+        <div class="auth-tabs">
+            <button class="tab-btn active" id="tab-login" onclick="switchAuth('login', this)">Connexion</button>
+            <button class="tab-btn" id="tab-register" onclick="switchAuth('register', this)">Inscription</button>
+        </div>
+
+        <!-- Formulaire de Connexion -->
+        <form id="form-login" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+            <div class="input-group">
+                <input type="email" id="input-login-email" placeholder="Adresse email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="input-login-pass" placeholder="Mot de passe" required>
+            </div>
+            <button type="submit" class="enter-btn" id="btn-login-submit">Se connecter →</button>
+        </form>
+
+        <!-- Formulaire d'Inscription -->
+        <form id="form-register" class="auth-form" onsubmit="handleAuth(event, 'register')">
+            <div class="input-group">
+                <input type="text" id="input-reg-name" placeholder="Nom complet" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="input-reg-email" placeholder="Adresse email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="input-reg-pass" placeholder="Mot de passe" required>
+            </div>
+            <button type="submit" class="enter-btn" id="btn-reg-submit">Créer un compte →</button>
+        </form>
+
+    </div>
+
+    <script>
+        // Dictionnaire des traductions complet pour l'authentification
+        const authTranslations = {
+            fr: {
+                tabLogin: "Connexion",
+                tabRegister: "Inscription",
+                emailPlace: "Adresse email",
+                passPlace: "Mot de passe",
+                namePlace: "Nom complet",
+                btnLogin: "Se connecter →",
+                btnRegister: "Créer un compte →"
+            },
+            it: {
+                tabLogin: "Accedi",
+                tabRegister: "Registrati",
+                emailPlace: "Indirizzo e-mail",
+                passPlace: "Password",
+                namePlace: "Nome completo",
+                btnLogin: "Accedi →",
+                btnRegister: "Crea un account →"
+            },
+            en: {
+                tabLogin: "Login",
+                tabRegister: "Register",
+                emailPlace: "Email address",
+                passPlace: "Password",
+                namePlace: "Full name",
+                btnLogin: "Login →",
+                btnRegister: "Create an account →"
+            },
+            de: {
+                tabLogin: "Anmelden",
+                tabRegister: "Registrieren",
+                emailPlace: "E-Mail-Adresse",
+                passPlace: "Passwort",
+                namePlace: "Vollständiger Name",
+                btnLogin: "Einloggen →",
+                btnRegister: "Konto erstellen →"
+            }
+        };
+
+        // Applique directement la langue sélectionnée sur la page de couverture
+        function applySavedLanguage() {
+            const currentLang = localStorage.getItem('selectedLanguage') || 'fr';
+            const t = authTranslations[currentLang];
+
+            // Mise à jour des boutons d'onglets
+            document.getElementById('tab-login').innerText = t.tabLogin;
+            document.getElementById('tab-register').innerText = t.tabRegister;
+
+            // Mise à jour de la partie Connexion
+            document.getElementById('input-login-email').placeholder = t.emailPlace;
+            document.getElementById('input-login-pass').placeholder = t.passPlace;
+            document.getElementById('btn-login-submit').innerText = t.btnLogin;
+
+            // Mise à jour de la partie Inscription
+            document.getElementById('input-reg-name').placeholder = t.namePlace;
+            document.getElementById('input-reg-email').placeholder = t.emailPlace;
+            document.getElementById('input-reg-pass').placeholder = t.passPlace;
+            document.getElementById('btn-reg-submit').innerText = t.btnRegister;
+        }
+
+        // Gère la bascule d'affichage entre les formulaires
+        function switchAuth(type, button) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const forms = document.querySelectorAll('.auth-form');
+            forms.forEach(form => form.classList.remove('active'));
+            document.getElementById(`form-${type}`).classList.add('active');
+        }
+
+        // Soumission du formulaire et redirection vers l'accueil de l'application
+        function handleAuth(event, type) {
+            event.preventDefault();
+            // C'est ici qu'on liera la logique de traitement Firebase/Auth plus tard
+            window.location.href = "accueil.html"; 
+        }
+
+        // Exécution de la traduction au chargement du DOM
+        window.onload = applySavedLanguage;
+    </script>
+</body>
+</html>
